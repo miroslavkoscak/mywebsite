@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox Coding Lab</title>
+  <meta name="description" content="Learn to code your own Roblox games with Luau in Roblox Studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="brand" href="#top">Roblox Coding Lab</a>
+    <nav>
+      <a href="#start">Get started</a>
+      <a href="#ideas">Core ideas</a>
+      <a href="#project">First project</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Build your own Roblox games with code.</h1>
+        <p>Roblox games run on a language called Luau. Learn a few ideas, write a few lines, and watch your brick, door, or obby come alive.</p>
+        <a class="button" href="#start">Start building</a>
+      </div>
+
+      <figure class="code-window" aria-label="Example Luau script">
+        <figcaption>KillBrick &mdash; Script</figcaption>
+<pre><code><span class="c">-- Touch this brick and the player resets</span>
+<span class="k">local</span> part = script.Parent
+
+part.Touched:<span class="f">Connect</span>(<span class="k">function</span>(hit)
+    <span class="k">local</span> humanoid = hit.Parent:<span class="f">FindFirstChild</span>(<span class="s">"Humanoid"</span>)
+    <span class="k">if</span> humanoid <span class="k">then</span>
+        humanoid.Health = <span class="n">0</span>
+    <span class="k">end</span>
+<span class="k">end</span>)</code></pre>
+      </figure>
+    </section>
+
+    <section id="start" class="block">
+      <h2>Get started in four steps</h2>
+      <ol class="steps">
+        <li>
+          <h3>Install Roblox Studio</h3>
+          <p>It is free. Sign in with your Roblox account and open a new Baseplate.</p>
+        </li>
+        <li>
+          <h3>Add a Part</h3>
+          <p>Use the Part button on the Home tab to drop a block into your world.</p>
+        </li>
+        <li>
+          <h3>Add a Script</h3>
+          <p>In the Explorer, hover over your Part, click the plus, and choose Script.</p>
+        </li>
+        <li>
+          <h3>Press Play</h3>
+          <p>Run your game, test it, then go back and change something.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="ideas" class="block">
+      <h2>Four ideas you will use in every game</h2>
+      <div class="ideas">
+        <article>
+          <h3>Variables</h3>
+          <p>A name that holds a value.</p>
+          <pre><code><span class="k">local</span> speed = <span class="n">50</span></code></pre>
+        </article>
+        <article>
+          <h3>Functions</h3>
+          <p>A block of code you can run again and again.</p>
+          <pre><code><span class="k">local function</span> <span class="f">greet</span>()
+    <span class="f">print</span>(<span class="s">"Hello!"</span>)
+<span class="k">end</span></code></pre>
+        </article>
+        <article>
+          <h3>Events</h3>
+          <p>Code that waits for something to happen, like a touch or a click.</p>
+          <pre><code>part.Touched:<span class="f">Connect</span>(onTouch)</code></pre>
+        </article>
+        <article>
+          <h3>If statements</h3>
+          <p>Make choices in your game.</p>
+          <pre><code><span class="k">if</span> score &gt;= <span class="n">10</span> <span class="k">then</span>
+    <span class="f">print</span>(<span class="s">"You win!"</span>)
+<span class="k">end</span></code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="project" class="block">
+      <h2>Your first project: a color-changing brick</h2>
+      <p class="lead">Make a brick that changes color every time a player touches it.</p>
+<pre class="wide"><code><span class="k">local</span> part = script.Parent
+
+part.Touched:<span class="f">Connect</span>(<span class="k">function</span>()
+    part.BrickColor = BrickColor.<span class="f">Random</span>()
+<span class="k">end</span>)</code></pre>
+      <p>When it works, try these challenges:</p>
+      <ul class="challenges">
+        <li>Make the brick change size when it is touched.</li>
+        <li>Make it disappear for three seconds, then come back.</li>
+        <li>Add a score that goes up every time it is touched.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made by <strong>Your Name</strong>. Not affiliated with Roblox Corporation.</p>
+  </footer>
+
+</body>
+</html>
